@@ -1,0 +1,38 @@
+classDiagram
+    class Function {
+        <<abstract>>
+        +value(x)
+        +derivative()
+        +formula()
+    }
+    class ArcSin
+    class ArcCos
+    class ArcDerivative
+    class ArcSecondDerivative
+    class CachedFunction {
+        +value(x)
+        +calculations
+    }
+    class FunctionFactory {
+        +create(kind, coefficient)
+    }
+    class DerivativeStrategy {
+        <<abstract>>
+        +calculate(function, x)
+    }
+    class AnalyticDerivative
+    class NumericalDerivative
+    Function <|-- ArcSin
+    Function <|-- ArcCos
+    Function <|-- ArcDerivative
+    Function <|-- ArcSecondDerivative
+    Function <|-- CachedFunction
+    CachedFunction o-- Function : оборачивает
+    FunctionFactory ..> ArcSin : создаёт
+    FunctionFactory ..> ArcCos : создаёт
+    ArcSin ..> ArcDerivative : производная
+    ArcCos ..> ArcDerivative : производная
+    ArcDerivative ..> ArcSecondDerivative : производная
+    DerivativeStrategy <|-- AnalyticDerivative
+    DerivativeStrategy <|-- NumericalDerivative
+    DerivativeStrategy ..> Function : вычисляет
